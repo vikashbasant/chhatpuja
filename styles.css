@@ -1,0 +1,620 @@
+/* Modern CSS Reset and Variables */
+:root {
+  --sky-deep: #0a0e27;
+  --sky-mid: #1a1f3a;
+  --sky-bright: #2d3569;
+  --sun-gold: #ffd700;
+  --sun-orange: #ff8c00;
+  --water-deep: #1a2342;
+  --water-bright: #2d4a6b;
+  --gold: #ffd700;
+  --text-light: #f5f3ff;
+  --text-gold: #ffd89b;
+  --glow-gold: 0 0 30px rgba(255, 215, 0, 0.6);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --water-height: 40vh;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-light);
+  background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 25%, #2d3569 50%, #3a4d8a 75%, #4a6bb5 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.scene { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+
+.stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.star { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; animation: twinkle 3s ease-in-out infinite; box-shadow: 0 0 6px rgba(255,255,255,0.8); }
+.star:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+.star:nth-child(2) { top: 20%; left: 35%; animation-delay: 0.5s; }
+.star:nth-child(3) { top: 30%; left: 65%; animation-delay: 1s; }
+.star:nth-child(4) { top: 15%; left: 85%; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 40%; left: 25%; animation-delay: 2s; }
+.star:nth-child(6) { top: 50%; left: 55%; animation-delay: 0.3s; }
+.star:nth-child(7) { top: 60%; left: 75%; animation-delay: 2.5s; }
+.star:nth-child(8) { top: 70%; left: 30%; animation-delay: 1.2s; }
+.star:nth-child(9) { top: 80%; left: 50%; animation-delay: 0.8s; }
+.star:nth-child(10) { top: 25%; left: 45%; animation-delay: 1.8s; }
+.star:nth-child(11) { top: 45%; left: 10%; animation-delay: 2.2s; }
+.star:nth-child(12) { top: 35%; left: 90%; animation-delay: 0.7s; }
+
+@keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; background: transparent; }
+
+.horizon-glow {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--water-height) + 2vh); height: 120px;
+  background: radial-gradient(ellipse at center top, 
+    rgba(255, 235, 59, 0.4) 0%, 
+    rgba(255, 193, 7, 0.3) 20%, 
+    rgba(255, 152, 0, 0.25) 40%, 
+    rgba(245, 124, 0, 0.15) 60%, 
+    transparent 80%
+  );
+  filter: blur(50px); pointer-events: none; z-index: 2;
+  animation: horizon-pulse 8s ease-in-out infinite;
+}
+@keyframes horizon-pulse { 0%, 100% { opacity: 0.6; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.2); } }
+
+.water {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--water-height); backdrop-filter: blur(2px);
+  background: linear-gradient(180deg, 
+    rgba(74, 107, 181, 0.7) 0%, 
+    rgba(45, 74, 107, 0.85) 30%, 
+    rgba(26, 35, 66, 0.95) 70%, 
+    rgba(10, 14, 39, 0.98) 100%
+  );
+  box-shadow: inset 0 30px 60px rgba(0, 0, 0, 0.2), 0 -20px 50px rgba(255, 200, 100, 0.15);
+}
+
+#reflection { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.85; }
+
+.diyas { position: absolute; inset: 0; }
+.diya {
+  position: absolute; bottom: 6vh; left: var(--x); width: 50px; height: 36px;
+  transform: translateX(-50%) scale(var(--scale, 1));
+  border-radius: 25px 25px 8px 8px;
+  background: radial-gradient(120% 100% at 50% 100%, rgba(255, 220, 120, 0.9) 0%, rgba(255, 180, 90, 0.7) 50%, rgba(139, 69, 19, 0.5) 100%);
+  box-shadow: 0 2px 8px rgba(255, 200, 100, 0.5), 0 0 30px rgba(255, 215, 0, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  animation: diya-float 20s linear infinite, diya-flicker 3s ease-in-out infinite;
+  animation-delay: var(--delay, 0s); z-index: 25;
+}
+.diya::before {
+  content: ""; position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  width: 14px; height: 24px; border-radius: 10px 10px 14px 14px;
+  background: radial-gradient(100% 100% at 50% 30%, #fffbf0 0%, #ffe9a7 30%, #ffc85a 60%, rgba(255, 140, 60, 0.95) 100%);
+  box-shadow: 0 0 20px rgba(255, 230, 100, 1), 0 0 40px rgba(255, 200, 80, 0.8);
+  animation: flame-flicker 1.5s ease-in-out infinite alternate;
+}
+.diya::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 35px 12px rgba(255, 200, 100, 0.2); }
+
+@keyframes diya-float { 0% { transform: translateX(-50%) translateY(0) scale(var(--scale, 1)); } 100% { transform: translateX(calc(35vw - 50%)) translateY(0) scale(var(--scale, 1)); } }
+@keyframes diya-flicker { 0%, 100% { transform: translateX(-50%) translateY(0) scale(var(--scale, 1)); } 50% { transform: translateX(-50%) translateY(-8px) scale(var(--scale, 1)); } }
+@keyframes flame-flicker { 0% { opacity: 0.85; transform: translateX(-50%) scale(1) rotate(-1deg); } 100% { opacity: 1; transform: translateX(-50%) scale(1.15) rotate(1deg); } }
+
+.lotuses { position: absolute; inset: 0; }
+.lotus {
+  position: absolute; bottom: 10vh; left: var(--x); transform: translateX(-50%) scale(var(--scale, 1));
+  width: 48px; height: 28px;
+  background: radial-gradient(100% 100% at 50% 70%, rgba(255, 190, 220, 0.5) 0%, rgba(255, 140, 200, 0.4) 40%, transparent 65%);
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  animation: lotus-bob 6s ease-in-out infinite; animation-delay: var(--delay, 0s);
+}
+@keyframes lotus-bob { 0%, 100% { transform: translateX(-50%) translateY(0) scale(var(--scale, 1)); } 50% { transform: translateX(-50%) translateY(-6px) scale(var(--scale, 1)); } }
+
+.petals { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+.petal {
+  position: absolute; width: 12px; height: 12px;
+  background: radial-gradient(circle, rgba(255, 220, 150, 0.8) 0%, rgba(255, 180, 100, 0.6) 100%);
+  border-radius: 50% 0; transform: rotate(45deg); filter: blur(1px);
+  animation: petal-fall 15s linear infinite;
+}
+.petal:nth-child(1) { left: 15%; animation-delay: 0s; animation-duration: 12s; }
+.petal:nth-child(2) { left: 35%; animation-delay: 3s; animation-duration: 15s; }
+.petal:nth-child(3) { left: 55%; animation-delay: 6s; animation-duration: 13s; }
+.petal:nth-child(4) { left: 75%; animation-delay: 9s; animation-duration: 14s; }
+.petal:nth-child(5) { left: 90%; animation-delay: 12s; animation-duration: 11s; }
+@keyframes petal-fall { 0% { top: -10px; opacity: 0; transform: rotate(45deg) translateX(0); } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; transform: rotate(405deg) translateX(50px); } }
+
+.title-wrapper { position: absolute; left: 50%; top: 5vh; transform: translateX(-50%); text-align: center; z-index: 30; pointer-events: none; width: 100%; }
+.title { position: relative; font-family: "Playfair Display", serif; line-height: 1.2; margin: 0; user-select: none; }
+.title .line1 {
+  display: block; font-size: clamp(24px, 3.5vw, 32px); font-weight: 500; color: var(--text-gold); letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 140, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.5);
+  animation: title-float 4s ease-in-out infinite;
+  width: 100%;
+}
+.title .line2 {
+  display: block; font-size: clamp(48px, 8vw, 72px); font-weight: 700; color: #fff; letter-spacing: 3px;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 215, 0, 0.5), 0 0 100px rgba(255, 140, 0, 0.3);
+  animation: title-pulse 3s ease-in-out infinite;
+  width: 100%;
+}
+.title-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 300px; height: 150px;
+  background: radial-gradient(ellipse, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+  filter: blur(60px); animation: glow-pulse 4s ease-in-out infinite; pointer-events: none; z-index: -1;
+}
+
+@keyframes title-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes title-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.95; } }
+@keyframes glow-pulse { 0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } }
+
+.sunrise-btn {
+  position: absolute; top: 30px; right: 30px; z-index: 100;
+  background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50px;
+  padding: 12px 24px; color: var(--text-light); font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-soft); cursor: pointer;
+}
+.sunrise-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 215, 0, 0.5); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(255, 215, 0, 0.3); }
+.sunrise-btn:active { transform: translateY(-1px); }
+.btn-icon { font-size: 18px; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); }
+.btn-text { letter-spacing: 0.5px; }
+
+.sunrise-scene {
+  position: absolute; inset: 0; opacity: 1; visibility: visible; 
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Sun disk */
+.sun {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    #fff659 0%, 
+    #ffd54f 20%, 
+    #ffb300 40%, 
+    #ff8c00 60%, 
+    #ff7700 75%, 
+    rgba(255, 110, 20, 0.95) 85%, 
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 400px 120px rgba(255, 220, 100, 0.5),
+    0 0 250px 80px rgba(255, 240, 140, 0.7),
+    0 0 150px 50px rgba(255, 200, 80, 0.6),
+    0 0 80px 30px rgba(255, 152, 0, 0.5);
+  mix-blend-mode: screen; 
+  z-index: 18;
+  animation: sun-rise 20s ease-in-out forwards;
+  opacity: 0;
+}
+
+/* Sun reflection in water */
+.sun::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) translateY(0);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    rgba(255, 235, 59, 0.7) 0%, 
+    rgba(255, 193, 7, 0.6) 25%, 
+    rgba(255, 152, 0, 0.5) 45%, 
+    rgba(245, 124, 0, 0.4) 70%, 
+    transparent 100%
+  );
+  filter: blur(25px);
+  animation: sun-reflection 20s ease-in-out forwards;
+  opacity: 0;
+}
+
+/* Sunrise upper sky brightening effect - very bright and smooth */
+.sunrise-scene:not(.sunset-mode)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 50%;
+  background: linear-gradient(to bottom, 
+    rgba(255, 240, 160, 0) 0%,
+    rgba(255, 220, 100, 0.15) 20%,
+    rgba(255, 200, 80, 0.3) 40%,
+    rgba(255, 180, 60, 0.2) 60%,
+    rgba(255, 160, 40, 0.1) 100%
+  );
+  animation: sky-upper-brighten 20s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(40px);
+}
+
+/* Animate upper sky brightening as sun rises - very bright */
+@keyframes sky-upper-brighten {
+  0% {
+    background: linear-gradient(to bottom, 
+      rgba(255, 220, 100, 0) 0%,
+      rgba(255, 200, 80, 0) 30%,
+      rgba(255, 180, 60, 0) 60%,
+      rgba(255, 160, 40, 0) 100%
+    );
+  }
+  30% {
+    background: linear-gradient(to bottom, 
+      rgba(255, 230, 120, 0.2) 0%,
+      rgba(255, 210, 100, 0.18) 30%,
+      rgba(255, 190, 80, 0.12) 60%,
+      rgba(255, 170, 60, 0.06) 100%
+    );
+  }
+  60% {
+    background: linear-gradient(to bottom, 
+      rgba(255, 240, 140, 0.4) 0%,
+      rgba(255, 220, 120, 0.35) 30%,
+      rgba(255, 200, 100, 0.25) 60%,
+      rgba(255, 180, 80, 0.12) 100%
+    );
+  }
+  80% {
+    background: linear-gradient(to bottom, 
+      rgba(255, 245, 160, 0.55) 0%,
+      rgba(255, 225, 140, 0.5) 30%,
+      rgba(255, 205, 120, 0.35) 60%,
+      rgba(255, 185, 100, 0.18) 100%
+    );
+  }
+  100% { 
+    background: linear-gradient(to bottom, 
+      rgba(255, 250, 180, 0.7) 0%,
+      rgba(255, 230, 160, 0.65) 30%,
+      rgba(255, 210, 140, 0.45) 60%,
+      rgba(255, 190, 120, 0.25) 100%
+    );
+  }
+}
+
+/* Sunset mode - update reflection animation */
+.sunrise-scene.sunset-mode .sun::after {
+  animation: sun-reflection-set 20s ease-in-out forwards !important;
+}
+
+/* Sunset upper sky darkening effect - only top 70% affected */
+.sunrise-scene.sunset-mode::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 30%;
+  background: linear-gradient(to bottom, 
+    rgba(255, 250, 180, 0.5) 0%,
+    rgba(255, 230, 160, 0.4) 30%,
+    rgba(255, 210, 140, 0.25) 60%,
+    rgba(255, 190, 120, 0.08) 100%
+  );
+  animation: sky-upper-darken 20s ease-in-out forwards;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(35px);
+}
+
+/* Animate upper sky darkening as sun sets - smooth transition */
+@keyframes sky-upper-darken {
+  0% {
+    background: linear-gradient(to bottom, 
+      rgba(255, 250, 180, 0.6) 0%,
+      rgba(255, 230, 160, 0.5) 40%,
+      rgba(255, 210, 140, 0.3) 70%,
+      rgba(255, 190, 120, 0.1) 100%
+    );
+  }
+  30% { 
+    background: linear-gradient(to bottom, 
+      rgba(255, 235, 150, 0.5) 0%,
+      rgba(255, 215, 130, 0.4) 40%,
+      rgba(255, 195, 110, 0.25) 70%,
+      rgba(255, 175, 90, 0.08) 100%
+    );
+  }
+  50% { 
+    background: linear-gradient(to bottom, 
+      rgba(180, 140, 100, 0.3) 0%,
+      rgba(140, 110, 80, 0.25) 40%,
+      rgba(100, 85, 70, 0.2) 70%,
+      rgba(60, 50, 45, 0.1) 100%
+    );
+  }
+  70% { 
+    background: linear-gradient(to bottom, 
+      rgba(80, 60, 80, 0.5) 0%,
+      rgba(70, 55, 75, 0.4) 40%,
+      rgba(50, 45, 65, 0.3) 70%,
+      rgba(35, 30, 50, 0.15) 100%
+    );
+  }
+  85% { 
+    background: linear-gradient(to bottom, 
+      rgba(35, 30, 55, 0.7) 0%,
+      rgba(28, 25, 50, 0.6) 40%,
+      rgba(22, 20, 45, 0.5) 70%,
+      rgba(15, 13, 35, 0.3) 100%
+    );
+  }
+  100% {
+    background: linear-gradient(to bottom, 
+      rgba(15, 12, 30, 0.85) 0%,
+      rgba(12, 10, 28, 0.75) 40%,
+      rgba(10, 8, 25, 0.65) 70%,
+      rgba(8, 7, 22, 0.45) 100%
+    );
+  }
+}
+
+/* Show stars during sunset */
+.sunrise-scene.sunset-mode .stars {
+  z-index: 10;
+  pointer-events: none;
+}
+
+.sunrise-scene.sunset-mode .stars .star {
+  animation: stars-appear 20s ease-in-out forwards;
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,255,255,0.8);
+}
+
+/* Position sunset stars across the sky */
+.sunrise-scene.sunset-mode .stars .star:nth-child(1) { top: 8%; left: 10%; width: 2px; height: 2px; animation-delay: 0s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(2) { top: 12%; left: 25%; width: 3px; height: 3px; animation-delay: 0.3s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(3) { top: 15%; left: 40%; width: 2px; height: 2px; animation-delay: 0.6s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(4) { top: 10%; left: 55%; width: 1px; height: 1px; animation-delay: 0.9s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(5) { top: 18%; left: 70%; width: 2px; height: 2px; animation-delay: 1.2s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(6) { top: 6%; left: 85%; width: 3px; height: 3px; animation-delay: 1.5s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(7) { top: 22%; left: 15%; width: 1px; height: 1px; animation-delay: 1.8s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(8) { top: 25%; left: 35%; width: 2px; height: 2px; animation-delay: 2.1s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(9) { top: 20%; left: 60%; width: 2px; height: 2px; animation-delay: 2.4s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(10) { top: 28%; left: 75%; width: 1px; height: 1px; animation-delay: 2.7s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(11) { top: 24%; left: 92%; width: 3px; height: 3px; animation-delay: 3s; }
+.sunrise-scene.sunset-mode .stars .star:nth-child(12) { top: 30%; left: 50%; width: 2px; height: 2px; animation-delay: 3.3s; }
+
+/* Stars fade in during sunset */
+@keyframes stars-appear {
+  0%, 30% { 
+    opacity: 0; 
+    transform: scale(0.5);
+  }
+  40% { 
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% { 
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  60% { 
+    opacity: 0.7; 
+    transform: scale(1);
+  }
+  70% { 
+    opacity: 0.8;
+  }
+  80% { 
+    opacity: 0.9;
+  }
+  90% { 
+    opacity: 1;
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sunrise animation - sun rises from below water to high in sky */
+@keyframes sun-rise { 
+  0% { 
+    bottom: calc(var(--water-height) - 120px);
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  20% { 
+    bottom: calc(var(--water-height) - 80px);
+    opacity: 0.4;
+    filter: blur(5px);
+  }
+  40% { 
+    bottom: calc(var(--water-height) - 40px);
+    transform: translateX(-50%) scale(1);
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  60% { 
+    bottom: calc(var(--water-height) + 50px);
+  opacity: 0.9;
+  }
+  80% { 
+    bottom: calc(var(--water-height) + 150px);
+    opacity: 1;
+  }
+  100% { 
+    bottom: calc(var(--water-height) + 350px);
+    opacity: 1;
+  }
+}
+
+/* Reflection animation */
+@keyframes sun-reflection {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scale(0.8);
+  }
+  20% { opacity: 0.4; }
+  40% { opacity: 0.6; transform: translateX(-50%) translateY(30px) scale(0.95); }
+  60% { opacity: 0.75; transform: translateX(-50%) translateY(50px) scale(1); }
+  80% { opacity: 0.85; transform: translateX(-50%) translateY(70px) scale(1.05); }
+  100% { opacity: 0.95; transform: translateX(-50%) translateY(90px) scale(1.1); }
+}
+
+/* Sunset animation - sun goes down slowly from high position (reversed sunrise) */
+@keyframes sun-set {
+  0% { 
+    bottom: calc(var(--water-height) + 350px);
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+    filter: blur(0);
+    /* Bright orange - same as sunrise end */
+    background: radial-gradient(circle, 
+      #fff659 0%, 
+      #ffd54f 20%, 
+      #ffb300 40%, 
+      #ff8c00 60%, 
+      #ff7700 75%, 
+      rgba(255, 110, 20, 0.95) 85%, 
+      transparent 100%
+    );
+  }
+  20% { 
+    bottom: calc(var(--water-height) + 250px);
+    opacity: 0.95;
+    filter: blur(2px);
+    /* Slightly darker */
+    background: radial-gradient(circle, 
+      #ffd54f 0%, 
+      #ffb300 20%, 
+      #ff8c00 40%, 
+      #ff6a00 60%, 
+      rgba(255, 100, 0, 0.9) 75%, 
+      transparent 100%
+    );
+  }
+  40% { 
+    bottom: calc(var(--water-height) + 150px);
+    opacity: 0.85;
+    filter: blur(5px);
+    /* Medium orange */
+    background: radial-gradient(circle, 
+      #ff9800 0%, 
+      #f57c00 20%, 
+      #e65100 40%, 
+      #bf360c 60%, 
+      rgba(175, 60, 0, 0.85) 75%, 
+      transparent 100%
+    );
+  }
+  60% { 
+    bottom: calc(var(--water-height) + 50px);
+    opacity: 0.7;
+    filter: blur(8px);
+    /* Dark orange */
+    background: radial-gradient(circle, 
+      #f57c00 0%, 
+      #e65100 20%, 
+      #bf360c 40%, 
+      #a52800 60%, 
+      rgba(140, 50, 0, 0.8) 75%, 
+      transparent 100%
+    );
+  }
+  80% { 
+    bottom: calc(var(--water-height) - 50px);
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.5;
+    filter: blur(12px);
+    /* Very dark orange */
+    background: radial-gradient(circle, 
+      #e65100 0%, 
+      #bf360c 20%, 
+      #a52800 40%, 
+      #8c1f00 60%, 
+      rgba(100, 35, 0, 0.75) 75%, 
+      transparent 100%
+    );
+  }
+  100% { 
+    bottom: calc(var(--water-height) - 150px);
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+    filter: blur(20px);
+    /* Deep dark orange */
+    background: radial-gradient(circle, 
+      #bf360c 0%, 
+      #a52800 20%, 
+      #8c1f00 40%, 
+      #6b1500 60%, 
+      rgba(80, 25, 0, 0.7) 75%, 
+      transparent 100%
+    );
+  }
+}
+
+/* Sunset reflection - fades out */
+@keyframes sun-reflection-set {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(80px) scale(1);
+  }
+  20% { opacity: 0.7; }
+  40% { opacity: 0.5; transform: translateX(-50%) translateY(60px) scale(0.9); }
+  60% { opacity: 0.3; transform: translateX(-50%) translateY(40px) scale(0.75); }
+  80% { opacity: 0.15; transform: translateX(-50%) translateY(20px) scale(0.6); }
+  100% { 
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scale(0.3);
+  }
+}
+
+.palm-container { position: absolute; z-index: 12; pointer-events: none; filter: drop-shadow(0 4px 20px rgba(4, 96, 77, 0.3)); }
+.palm-container img { display: block; width: auto; height: auto; max-width: 220px; max-height: 270px; object-fit: contain; transform: scale(1.5); transform-origin: bottom center; }
+.palm-1 { bottom: 20vh; left: 5%; animation: sway-1 4s ease-in-out infinite; }
+.palm-2 { bottom: 20vh; left: 20%; animation: sway-2 3.5s ease-in-out infinite 0.5s; }
+.palm-3 { bottom: 20vh; left: 35%; animation: sway-3 4.2s ease-in-out infinite 1s; }
+.palm-4 { bottom: 20vh; left: 50%; animation: sway-4 3.8s ease-in-out infinite 1.5s; }
+.palm-5 { bottom: 20vh; left: 65%; animation: sway-5 4.1s ease-in-out infinite 2s; }
+.palm-6 { bottom: 20vh; left: 80%; animation: sway-6 3.7s ease-in-out infinite 2.5s; }
+.palm-7 { bottom: 18vh; left: 12%; animation: sway-7 4.3s ease-in-out infinite 3s; }
+.palm-8 { bottom: 18vh; left: 75%; animation: sway-8 3.9s ease-in-out infinite 3.5s; }
+.palm-9 { bottom: 18vh; left: 40%; animation: sway-9 4.4s ease-in-out infinite 4s; }
+.palm-10 { bottom: 18vh; left: 60%; animation: sway-10 3.6s ease-in-out infinite 4.5s; }
+@keyframes sway-1 { 0%, 100% { transform: translateX(-50%) rotate(-2deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(2deg) scale(0.7); } }
+@keyframes sway-2 { 0%, 100% { transform: translateX(-50%) rotate(1.5deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(-1.5deg) scale(0.7); } }
+@keyframes sway-3 { 0%, 100% { transform: translateX(-50%) rotate(-1deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(1deg) scale(0.7); } }
+@keyframes sway-4 { 0%, 100% { transform: translateX(-50%) rotate(2.5deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(-2.5deg) scale(0.7); } }
+@keyframes sway-5 { 0%, 100% { transform: translateX(-50%) rotate(-1.8deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(1.8deg) scale(0.7); } }
+@keyframes sway-6 { 0%, 100% { transform: translateX(-50%) rotate(2.2deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(-2.2deg) scale(0.7); } }
+@keyframes sway-7 { 0%, 100% { transform: translateX(-50%) rotate(-2.8deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(2.8deg) scale(0.7); } }
+@keyframes sway-8 { 0%, 100% { transform: translateX(-50%) rotate(2.3deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(-2.3deg) scale(0.7); } }
+@keyframes sway-9 { 0%, 100% { transform: translateX(-50%) rotate(-3deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(3deg) scale(0.7); } }
+@keyframes sway-10 { 0%, 100% { transform: translateX(-50%) rotate(2.7deg) scale(0.7); } 50% { transform: translateX(-50%) rotate(-2.7deg) scale(0.7); } }
+
+/* Responsive adjustments for sun size */
+@media (max-width: 768px) {
+  .sunrise-btn { top: 20px; right: 20px; padding: 10px 18px; font-size: 13px; }
+  .title .line1 { font-size: 20px; }
+  .title .line2 { font-size: 42px; }
+  .palm-container img { max-width: 120px; max-height: 150px; }
+  .palm-1 { left: 3%; } .palm-2 { left: 18%; } .palm-3 { left: 33%; } .palm-4 { left: 48%; }
+  .palm-5 { left: 63%; } .palm-6 { left: 78%; } .palm-7 { left: 8%; bottom: 18vh; }
+  .palm-8 { left: 73%; bottom: 18vh; } .palm-9 { left: 38%; bottom: 18vh; } .palm-10 { left: 58%; bottom: 18vh; }
+  .sun { width: 150px; height: 150px; }
+  .sun::after { width: 150px; height: 150px; }
+}
+
+@media (max-width: 480px) {
+  .sunrise-btn { top: 15px; right: 15px; padding: 8px 14px; font-size: 12px; }
+  .title .line1 { font-size: 18px; letter-spacing: 1px; }
+  .title .line2 { font-size: 36px; letter-spacing: 2px; }
+  .palm-container img { max-width: 80px; max-height: 100px; }
+  .palm-1 { left: 2%; } .palm-2 { left: 15%; } .palm-3 { left: 30%; } .palm-4 { left: 45%; }
+  .palm-5 { left: 60%; } .palm-6 { left: 75%; } .palm-7 { left: 5%; bottom: 18vh; }
+  .palm-8 { left: 70%; bottom: 18vh; } .palm-9 { left: 35%; bottom: 18vh; } .palm-10 { left: 55%; bottom: 18vh; }
+  .diya { width: 40px; height: 28px; }
+}
+
+::selection { background: rgba(255, 215, 0, 0.3); color: var(--text-light); }
+::-moz-selection { background: rgba(255, 215, 0, 0.3); color: var(--text-light); }
